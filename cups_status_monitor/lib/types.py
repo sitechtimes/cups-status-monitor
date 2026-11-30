@@ -11,6 +11,12 @@ class PrinterState(StrEnum):
     UNREACHABLE = "Unreachable"
 
 
+class ClassState(StrEnum):
+    ONLINE = "Online"
+    PARTIALLY_ONLINE = "Partially Online"
+    OFFLINE = "Offline"
+
+
 @dataclass
 class PrinterStatus:
     state: PrinterState = PrinterState.UNKNOWN
@@ -31,3 +37,11 @@ class PrinterData:
     location: str
     uri: str
     status: PrinterStatus = field(default_factory=PrinterStatus)
+
+
+@dataclass
+class ClassData:
+    name: str
+    status: ClassState
+    online_printers: list[str]
+    offline_printers: list[str]
