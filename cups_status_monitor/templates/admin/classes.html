@@ -19,19 +19,21 @@
             <tr>
                 <th>Name</th>
                 <th>Status</th>
-                <th>Printers</th>
+                <th>Offline Printers</th>
+                <th>Online Printers</th>
             </tr>
         </thead>
         <tbody id="class-table-body">
             {% for klass in classes %}
                 <tr>
                     <td>{{ klass.name }}</td>
-                    <td>Code is hard</td>
-                    <td>{{ klass.printers | join(", ") }}</td>
+                    <td>{{ klass.status }}</td>
+                    <td>{{ klass.offline_printers | join(", ") }}</td>
+                    <td>{{ klass.online_printers | join(", ") }}</td>
                 </tr>
             {% else %}
                 <tr>
-                    <td colspan="3">No classes found.</td>
+                    <td colspan="4">No classes found.</td>
                 </tr>
             {% endfor %}
         </tbody>
@@ -66,14 +68,11 @@
                 for (const klass of data.classes) {
                     const tr = document.createElement("tr");
 
-                    const printerNames = (klass.printers ?? []).map(
-                        p => (typeof p === "string" ? p : p.name)
-                    );
-
                     const values = [
                         klass.name,
-                        "Code is hard",
-                        printerNames.join(", "),
+                        klass.status,
+                        (klass.offline_printers ?? []).join(", "),
+                        (klass.online_printers ?? []).join(", "),
                     ];
 
                     for (const value of values) {
@@ -89,7 +88,7 @@
                     const tr = document.createElement("tr");
                     const td = document.createElement("td");
 
-                    td.colSpan = 3;
+                    td.colSpan = 4;
                     td.textContent = "No classes found.";
 
                     tr.appendChild(td);
